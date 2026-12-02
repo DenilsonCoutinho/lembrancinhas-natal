@@ -42,8 +42,12 @@
         <h1 class="font-display font-extrabold text-[2.15rem] sm:text-5xl md:text-6xl leading-[1.05] mt-4 md:mt-5">
           Lembrancinhas de Natal com a <em class="text-natal-gold not-italic">fotinha</em> de cada criança
         </h1>
+        <div class="mt-5 md:mt-6">
+          <p class="text-[11px] md:text-xs font-extrabold tracking-widest uppercase text-natal-gold">Os 10 moldes que vêm no material</p>
+          <ul id="minis" class="mt-3 grid grid-cols-5 gap-x-1.5 gap-y-3 md:gap-x-3 max-w-md mx-auto md:mx-0"></ul>
+        </div>
         <div class="md:hidden relative flex justify-center mt-6">
-          <img src="img/capa.webp" alt="Capa do material Lembrancinhas de Natal" class="w-56 rounded-xl shadow-2xl rotate-[-2deg] border-4 border-white" />
+          <img src="img/capa.webp" alt="Capa do material Lembrancinhas de Natal" class="w-48 rounded-xl shadow-2xl rotate-[-2deg] border-4 border-white" />
         </div>
         <p class="mt-6 md:mt-5 text-base md:text-lg text-white/90 max-w-xl mx-auto md:mx-0">
           10 moldes coloridos de porta-retratos natalinos para montar com palitos de picolé. É só <strong>imprimir, recortar e montar</strong> — perfeito para a turminha da escola, a catequese ou a família.
@@ -274,6 +278,15 @@
     let auto = setInterval(() => goTo(current() + 1), 4500);
     ['pointerdown', 'touchstart', 'mouseenter'].forEach(ev => car.addEventListener(ev, () => clearInterval(auto), { passive: true }));
     paint();
+
+    // Miniaturas dos 10 moldes no topo
+    document.getElementById('minis').innerHTML = modelos.map(([f, n]) => `
+      <li class="flex flex-col items-center text-center">
+        <span class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-white ring-2 ring-natal-gold/70 shadow-md overflow-hidden flex items-center justify-center">
+          <img src="img/mini-${f}.webp" alt="${n}" class="w-[88%] h-[88%] object-contain" />
+        </span>
+        <span class="mt-1 text-[10.5px] md:text-xs font-bold leading-tight text-white/95">${n.replace(' natalino', '').replace(' natalina', '').replace(' de Natal', '')}</span>
+      </li>`).join('');
 
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
