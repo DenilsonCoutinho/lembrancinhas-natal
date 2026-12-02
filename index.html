@@ -35,11 +35,13 @@
     .pulse-soft { animation: pulse-soft 2.2s ease-in-out infinite; }
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
     .reveal.on { opacity: 1; transform: none; }
-    .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-    .marquee-track { display: flex; gap: 1rem; width: max-content; padding: .5rem 0; animation: marquee 38s linear infinite; }
-    @media (min-width: 768px) { .marquee-track { gap: 1.5rem; animation-duration: 48s; } }
-    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(calc(-50% - .5rem)); } }
-    @media (min-width: 768px) { @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(calc(-50% - .75rem)); } } }
+    .marquee { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; cursor: grab; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
+    .marquee::-webkit-scrollbar { display: none; }
+    .marquee.arrastando { cursor: grabbing; }
+    .marquee img { pointer-events: none; -webkit-user-drag: none; user-select: none; }
+    .marquee-mask { -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+    .marquee-track { display: flex; gap: 1rem; width: max-content; padding: .5rem 0; user-select: none; }
+    @media (min-width: 768px) { .marquee-track { gap: 1.5rem; } }
     details summary::-webkit-details-marker { display: none; }
     details[open] .chev { transform: rotate(180deg); }
   </style>
@@ -101,9 +103,9 @@
       <h2 class="font-display font-extrabold text-[1.7rem] leading-tight md:text-4xl text-natal-red mt-2">Cada molde vem com exemplo e peças para recortar</h2>
       <p class="mt-2 text-stone-600 text-[15px] md:text-base">Veja algumas páginas do material</p>
     </div>
-    <div class="marquee mt-6 md:mt-8" aria-label="Páginas do material">
-      <div id="carousel" class="marquee-track" style="animation-duration:60s"></div>
-    </div>
+    <div class="marquee-mask mt-6 md:mt-8"><div class="marquee" data-velocidade="38" aria-label="Páginas do material">
+      <div id="carousel" class="marquee-track"></div>
+    </div></div>
     <p class="text-center text-xs text-stone-500 mt-4 px-5">Mostrando 4 dos 10 moldes • o material completo tem 22 páginas</p>
   </section>
 
@@ -139,9 +141,9 @@
         <p class="mt-3 text-stone-600 reveal">Cada modelo vem com exemplo montado + folha de peças para recortar.</p>
       </div>
     </div>
-    <div class="marquee mt-8 md:mt-10" aria-label="Os 10 moldes do material">
+    <div class="marquee-mask mt-8 md:mt-10"><div class="marquee" data-velocidade="45" aria-label="Os 10 moldes do material">
       <div id="grid" class="marquee-track"></div>
-    </div>
+    </div></div>
   </section>
 
   <!-- COMO FUNCIONA -->
@@ -302,6 +304,34 @@
         </span>
         <span class="mt-1 text-[10.5px] md:text-xs font-bold leading-tight text-white/95">${n.replace(' natalino', '').replace(' natalina', '').replace(' de Natal', '')}</span>
       </li>`).join('');
+
+    // Faixas infinitas: andam sozinhas sem parar e a pessoa pode arrastar
+    document.querySelectorAll('.marquee').forEach(el => {
+      const track = el.firstElementChild, vel = +el.dataset.velocidade || 40; // px por segundo
+      let pos = 1, mexendo = false, parado = 0, ultimo = 0;
+      const volta = () => track.scrollWidth / 2 + parseFloat(getComputedStyle(track).columnGap || 0) / 2;
+      const aplica = () => { const v = volta(); if (pos >= v) pos -= v; else if (pos < 1) pos += v; el.scrollLeft = pos; };
+      const loop = t => {
+        const dt = ultimo ? Math.min(t - ultimo, 64) / 1000 : 0; ultimo = t;
+        if (!mexendo && t - parado > 150) { pos += vel * dt; aplica(); }
+        requestAnimationFrame(loop);
+      };
+      // rolagem feita pela pessoa (dedo, embalo, trackpad): acompanha e segura o automático só enquanto mexe
+      el.addEventListener('scroll', () => {
+        if (Math.abs(el.scrollLeft - pos) < 2) return; // foi o próprio automático
+        pos = el.scrollLeft; parado = performance.now();
+        const v = volta(); if (pos >= v || pos < 1) aplica();
+      }, { passive: true });
+      el.addEventListener('touchstart', () => { mexendo = true; }, { passive: true });
+      el.addEventListener('touchend', () => { mexendo = false; parado = performance.now(); }, { passive: true });
+      // mouse (computador): clicar e arrastar
+      let x0 = 0, p0 = 0, arrastando = false;
+      el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; arrastando = mexendo = true; x0 = e.clientX; p0 = pos; el.classList.add('arrastando'); el.setPointerCapture(e.pointerId); });
+      el.addEventListener('pointermove', e => { if (!arrastando) return; pos = p0 - (e.clientX - x0); aplica(); });
+      const solta = () => { if (!arrastando) return; arrastando = mexendo = false; parado = performance.now(); el.classList.remove('arrastando'); };
+      el.addEventListener('pointerup', solta); el.addEventListener('pointercancel', solta);
+      requestAnimationFrame(loop);
+    });
 
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
