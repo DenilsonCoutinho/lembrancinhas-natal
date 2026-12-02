@@ -7,7 +7,7 @@
   <meta name="description" content="10 moldes coloridos de porta-retratos natalinos com palitos de picolé. Imprima, recorte e monte uma lembrancinha com a foto de cada criança. PDF A4 por R$14,90." />
   <meta property="og:title" content="Lembrancinhas de Natal – 10 porta-retratos para a sua turminha" />
   <meta property="og:description" content="Moldes coloridos em tamanho real. Imprima, recorte e monte. PDF por R$14,90." />
-  <meta property="og:image" content="https://portaretratosdenatal.vercel.app/img/capa.webp" />
+  <meta property="og:image" content="https://lembrancinhadenatal.vercel.app/img/montado-800.webp" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,6 +35,11 @@
     .pulse-soft { animation: pulse-soft 2.2s ease-in-out infinite; }
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
     .reveal.on { opacity: 1; transform: none; }
+    .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+    .marquee-track { display: flex; gap: 1rem; width: max-content; padding: .5rem 0; animation: marquee 38s linear infinite; }
+    @media (min-width: 768px) { .marquee-track { gap: 1.5rem; animation-duration: 48s; } }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(calc(-50% - .5rem)); } }
+    @media (min-width: 768px) { @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(calc(-50% - .75rem)); } } }
     details summary::-webkit-details-marker { display: none; }
     details[open] .chev { transform: rotate(180deg); }
   </style>
@@ -58,13 +63,18 @@
           <p class="text-[11px] md:text-xs font-extrabold tracking-widest uppercase text-natal-gold">Os 10 moldes que vêm no material</p>
           <ul id="minis" class="mt-3 grid grid-cols-5 gap-x-1.5 gap-y-3 md:gap-x-3 max-w-md mx-auto md:mx-0"></ul>
         </div>
-        <div class="md:hidden relative flex justify-center mt-6">
-          <img src="img/capa.webp" alt="Capa do material Lembrancinhas de Natal" class="w-48 rounded-xl shadow-2xl rotate-[-2deg] border-4 border-white" />
+        <figure class="md:hidden mt-5 -mx-1">
+          <img src="img/montado-800.webp" width="800" height="600" alt="Porta-retratos de Natal montados com a foto das crianças" class="w-full rounded-2xl shadow-2xl ring-4 ring-white/90" />
+          <figcaption class="mt-1.5 text-[11px] text-white/60">Imagem ilustrativa de como fica montado</figcaption>
+        </figure>
+        <div class="md:hidden mt-4">
+          <a href="#oferta" class="btn-cta w-full flex justify-center items-center gap-2 bg-[#22a05a] text-white font-extrabold text-lg px-6 py-4 rounded-2xl">QUERO OS 10 MOLDES 🎄</a>
+          <p class="mt-2 text-sm text-white/85">De <s>R$39,90</s> por <strong class="text-natal-gold text-base">R$14,90</strong> • preço de lançamento</p>
         </div>
-        <p class="mt-6 md:mt-5 text-base md:text-lg text-white/90 max-w-xl mx-auto md:mx-0">
-          <strong>Já vem tudo pronto:</strong> personagem, enfeites e plaquinha “Feliz Natal!” em tamanho real. É só <strong>imprimir, recortar e montar</strong> com palitos de picolé — sem Canva, sem criar nada do zero. Perfeito para a turminha da escola, a catequese ou a família.
+        <p class="mt-4 md:mt-5 text-[15px] leading-relaxed md:text-lg text-white/90 max-w-xl mx-auto md:mx-0">
+          <strong>Já vem tudo pronto:</strong> personagem, enfeites e plaquinha “Feliz Natal!” em tamanho real. É só <strong>imprimir, recortar e montar</strong> com palitos de picolé — sem Canva, sem criar nada do zero.<span class="hidden md:inline"> Perfeito para a turminha da escola, a catequese ou a família.</span>
         </p>
-        <p class="mt-5 inline-flex items-center gap-2 bg-natal-red/90 text-white text-[13px] md:text-sm font-bold rounded-xl px-3 py-2 shadow-md">⏰ <span>O Natal está chegando: receba agora no e-mail e monte ainda hoje</span></p>
+        <p class="mt-4 md:mt-5 inline-flex items-center gap-2 bg-natal-red/90 text-white text-[13px] md:text-sm font-bold rounded-xl px-3 py-2 shadow-md">⏰ <span>O Natal está chegando: receba agora no e-mail e monte ainda hoje</span></p>
         <div class="mt-4 md:mt-5 flex flex-col sm:flex-row gap-3 sm:gap-4 items-center md:justify-start justify-center">
           <a href="#oferta" class="btn-cta pulse-soft w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-[#22a05a] hover:bg-[#1e9150] text-white font-extrabold text-lg px-8 py-4 rounded-2xl">
             QUERO OS 10 MOLDES 🎄
@@ -75,10 +85,11 @@
           <li>✔ Pronto para imprimir</li><li>✔ Fácil de montar</li><li>✔ Receba na hora no e-mail</li>
         </ul>
       </div>
-      <div class="relative hidden md:flex justify-center">
+      <figure class="relative hidden md:block">
         <div class="absolute -inset-6 bg-natal-gold/20 blur-3xl rounded-full"></div>
-        <img src="img/capa.webp" alt="Capa do material Lembrancinhas de Natal" class="relative w-72 sm:w-80 md:w-[400px] rounded-2xl shadow-2xl rotate-[-2deg] border-4 border-white" />
-      </div>
+        <img src="img/montado.webp" width="1448" height="1086" alt="Porta-retratos de Natal montados com a foto das crianças" class="relative w-full rounded-3xl shadow-2xl ring-4 ring-white/90 rotate-[1deg]" />
+        <figcaption class="relative mt-3 text-xs text-white/60 text-center">Imagem ilustrativa de como fica montado</figcaption>
+      </figure>
     </div>
     <div class="stripe h-3"></div>
   </header>
@@ -130,7 +141,9 @@
         <h2 class="font-display font-extrabold text-3xl md:text-4xl text-natal-red mt-2 reveal">10 personagens para escolher</h2>
         <p class="mt-3 text-stone-600 reveal">Cada modelo vem com exemplo montado + folha de peças para recortar.</p>
       </div>
-      <div id="grid" class="mt-8 md:mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-6"></div>
+    </div>
+    <div class="marquee mt-8 md:mt-10" aria-label="Os 10 moldes do material">
+      <div id="grid" class="marquee-track"></div>
     </div>
   </section>
 
@@ -262,10 +275,10 @@
       ['pinguim', 'Pinguim natalino'], ['ursinho', 'Ursinho natalino'], ['anjinho', 'Anjinho'], ['menino-jesus', 'Menino Jesus']
     ];
     document.getElementById('grid').innerHTML = modelos.map(([f, n], i) => `
-      <figure class="reveal group bg-natal-cream rounded-2xl p-3 pt-4 border border-stone-100 hover:shadow-xl hover:-translate-y-1 transition">
-        <img src="img/${f}.webp" alt="Porta-retrato ${n}" loading="lazy" class="h-44 md:h-56 w-full object-contain mix-blend-multiply group-hover:scale-105 transition" />
+      <figure class="shrink-0 w-40 md:w-52 bg-natal-cream rounded-2xl p-3 pt-4 border border-stone-100 shadow-sm">
+        <img src="img/${f}.webp" alt="Porta-retrato ${n}" draggable="false" class="h-44 md:h-56 w-full object-contain mix-blend-multiply" />
         <figcaption class="text-center mt-2 md:mt-3 text-sm md:text-base leading-tight"><span class="text-[11px] font-extrabold text-natal-green">MOLDE ${String(i + 1).padStart(2, '0')}</span><br><span class="font-extrabold text-natal-red">${n}</span></figcaption>
-      </figure>`).join('');
+      </figure>`).join('').repeat(2);
 
     // Carrossel "como montar" (só alguns moldes)
     const slides = [
