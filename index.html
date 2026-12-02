@@ -70,6 +70,22 @@
     <div class="stripe h-3"></div>
   </header>
 
+  <!-- POR DENTRO (carrossel infinito) -->
+  <section id="por-dentro" class="bg-white pt-10 pb-12 md:pt-14 md:pb-16">
+    <div class="text-center px-5">
+      <span class="text-natal-green font-extrabold tracking-widest uppercase text-xs">Veja por dentro</span>
+      <h2 class="font-display font-extrabold text-[1.7rem] leading-tight md:text-4xl text-natal-red mt-2">Cada molde vem com exemplo e peças para recortar</h2>
+      <p class="mt-2 text-stone-600 text-[15px] md:text-base">Arraste para o lado e veja algumas páginas do material</p>
+    </div>
+    <div class="relative mt-6 md:mt-8 max-w-[1400px] mx-auto">
+      <div id="carousel" class="flex overflow-x-auto snap-x snap-mandatory gap-3 md:gap-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"></div>
+      <button id="prev" aria-label="Anterior" class="absolute left-2 md:left-6 top-[45%] -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white shadow-xl ring-1 ring-stone-200 text-natal-red font-extrabold text-2xl flex items-center justify-center hover:scale-110 transition">‹</button>
+      <button id="next" aria-label="Próximo" class="absolute right-2 md:right-6 top-[45%] -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white shadow-xl ring-1 ring-stone-200 text-natal-red font-extrabold text-2xl flex items-center justify-center hover:scale-110 transition">›</button>
+    </div>
+    <div id="dots" class="flex justify-center gap-2 mt-5"></div>
+    <p class="text-center text-xs text-stone-500 mt-2 px-5">Mostrando 4 dos 10 moldes • o material completo tem 22 páginas</p>
+  </section>
+
   <!-- PARA QUEM -->
   <section class="max-w-5xl mx-auto px-5 py-12 md:py-16 text-center">
     <h2 class="font-display font-extrabold text-[1.7rem] leading-tight md:text-4xl text-natal-red reveal">Uma lembrança que vai direto para a geladeira (e para o coração)</h2>
@@ -126,18 +142,7 @@
       </div>
     </div>
 
-    <div class="mt-10 md:mt-14 grid md:grid-cols-2 gap-8 items-center">
-      <div class="reveal min-w-0">
-        <p class="text-center text-xs font-extrabold tracking-widest uppercase text-natal-green mb-3">Veja por dentro • alguns modelos</p>
-        <div class="relative">
-          <div id="carousel" class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"></div>
-          <button id="prev" aria-label="Anterior" class="absolute left-0 md:left-1 top-[45%] -translate-y-1/2 w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/95 shadow-lg text-natal-red font-extrabold text-xl flex items-center justify-center hover:scale-110 transition">‹</button>
-          <button id="next" aria-label="Próximo" class="absolute right-0 md:right-1 top-[45%] -translate-y-1/2 w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/95 shadow-lg text-natal-red font-extrabold text-xl flex items-center justify-center hover:scale-110 transition">›</button>
-        </div>
-        <div id="dots" class="flex justify-center gap-2 mt-4"></div>
-        <p class="text-center text-xs text-stone-500 mt-2">+ 6 outros modelos no material completo</p>
-      </div>
-      <div class="reveal">
+      <div class="reveal mt-10 md:mt-14 max-w-xl mx-auto bg-white rounded-2xl p-5 md:p-7 shadow-sm border border-stone-100">
         <h3 class="font-display font-extrabold text-2xl text-natal-green">Tudo explicadinho, passo a passo</h3>
         <ul class="mt-4 space-y-3 text-stone-700">
           <li class="flex gap-3"><span class="text-natal-red font-extrabold">✔</span> Página de exemplo montado e lista de materiais para cada modelo</li>
@@ -147,7 +152,6 @@
           <li class="flex gap-3"><span class="text-natal-red font-extrabold">✔</span> Imprima quantas vezes precisar, para toda a turma</li>
         </ul>
       </div>
-    </div>
   </section>
 
   <!-- OFERTA -->
@@ -260,24 +264,31 @@
       ['anjinho-recorte', 'Anjinho', 'Folha de peças para recortar']
     ];
     const car = document.getElementById('carousel'), dots = document.getElementById('dots');
-    car.innerHTML = slides.map(([f, n, d]) => `
-      <figure class="snap-center shrink-0 w-[84%] sm:w-[62%]">
-        <img src="img/passo-${f}.webp" alt="${n} – ${d}" loading="lazy" class="w-full rounded-xl shadow-lg border border-stone-200 bg-white" />
-        <figcaption class="text-center mt-2 text-[13px] md:text-sm leading-snug"><strong class="text-natal-red">${n}</strong> · <span class="text-stone-600">${d}</span></figcaption>
-      </figure>`).join('');
-    car.style.paddingInline = innerWidth < 640 ? '8%' : '19%';
-    dots.innerHTML = slides.map((_, i) => `<button aria-label="Slide ${i + 1}" class="w-2.5 h-2.5 rounded-full bg-stone-300 transition-all"></button>`).join('');
+    const N = slides.length, COPIES = 3;
+    const slideHTML = ([f, n, d]) => `
+      <figure class="snap-center shrink-0 w-[86%] sm:w-[58%] md:w-[42%] lg:w-[31%] select-none">
+        <img src="img/passo-${f}.webp" alt="${n} – ${d}" draggable="false" class="w-full rounded-2xl shadow-xl border border-stone-200 bg-white" />
+        <figcaption class="text-center mt-3 text-sm md:text-base leading-snug"><strong class="text-natal-red">${n}</strong> · <span class="text-stone-600">${d}</span></figcaption>
+      </figure>`;
+    car.innerHTML = Array.from({ length: COPIES }, () => slides.map(slideHTML).join('')).join('');
+    dots.innerHTML = slides.map((_, i) => `<button aria-label="Página ${i + 1}" class="w-2.5 h-2.5 rounded-full bg-stone-300 transition-all"></button>`).join('');
     const items = [...car.children], dotEls = [...dots.children];
-    const goTo = i => { i = (i + items.length) % items.length; car.scrollTo({ left: items[i].offsetLeft - (car.clientWidth - items[i].clientWidth) / 2 }); };
-    const current = () => { const c = car.scrollLeft + car.clientWidth / 2; return items.reduce((b, el, i) => Math.abs(el.offsetLeft + el.clientWidth / 2 - c) < Math.abs(items[b].offsetLeft + items[b].clientWidth / 2 - c) ? i : b, 0); };
-    const paint = () => { const k = current(); dotEls.forEach((d, i) => { d.style.background = i === k ? '#b3202a' : ''; d.style.width = i === k ? '22px' : ''; }); };
-    car.addEventListener('scroll', () => requestAnimationFrame(paint), { passive: true });
-    dotEls.forEach((d, i) => d.onclick = () => goTo(i));
-    document.getElementById('prev').onclick = () => goTo(current() - 1);
-    document.getElementById('next').onclick = () => goTo(current() + 1);
-    let auto = setInterval(() => goTo(current() + 1), 4500);
-    ['pointerdown', 'touchstart', 'mouseenter'].forEach(ev => car.addEventListener(ev, () => clearInterval(auto), { passive: true }));
-    paint();
+    const offsetOf = i => items[i].offsetLeft - (car.clientWidth - items[i].clientWidth) / 2;
+    const current = () => { const c = car.scrollLeft + car.clientWidth / 2; let b = 0, bd = Infinity; items.forEach((el, i) => { const d = Math.abs(el.offsetLeft + el.clientWidth / 2 - c); if (d < bd) { bd = d; b = i; } }); return b; };
+    const jump = i => { car.style.scrollSnapType = 'none'; car.scrollLeft = offsetOf(i); requestAnimationFrame(() => car.style.scrollSnapType = ''); };
+    const goTo = i => car.scrollTo({ left: offsetOf(i), behavior: 'smooth' });
+    // mantém sempre na cópia do meio => rolagem infinita sem "voltar ao começo"
+    const recenter = () => { const k = current(); if (k < N || k >= 2 * N) jump(N + (k % N)); };
+    const paint = () => { const k = current() % N; dotEls.forEach((d, i) => { d.style.background = i === k ? '#b3202a' : ''; d.style.width = i === k ? '22px' : ''; }); };
+    let t; car.addEventListener('scroll', () => { requestAnimationFrame(paint); clearTimeout(t); t = setTimeout(recenter, 140); }, { passive: true });
+    dotEls.forEach((d, i) => d.onclick = () => { goTo(N + i); restart(); });
+    document.getElementById('prev').onclick = () => { goTo(current() - 1); restart(); };
+    document.getElementById('next').onclick = () => { goTo(current() + 1); restart(); };
+    let auto; const restart = () => { clearInterval(auto); auto = setInterval(() => goTo(current() + 1), 3800); };
+    ['pointerdown', 'touchstart'].forEach(ev => car.addEventListener(ev, restart, { passive: true }));
+    car.addEventListener('mouseenter', () => clearInterval(auto)); car.addEventListener('mouseleave', restart);
+    addEventListener('resize', () => jump(N + (current() % N)));
+    requestAnimationFrame(() => { jump(N); paint(); restart(); });
 
     // Miniaturas dos 10 moldes no topo
     document.getElementById('minis').innerHTML = modelos.map(([f, n]) => `
