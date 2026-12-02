@@ -43,7 +43,7 @@
 
   <!-- Faixa -->
   <div class="bg-natal-red text-white text-center text-xs sm:text-sm font-bold py-2 px-3">
-    ⏰ <span data-dias>O Natal está chegando</span> • Moldes prontos de <s class="opacity-75">R$39,90</s> por <span class="text-natal-gold">R$14,90</span> • Acesso imediato
+    🎄 Moldes prontos de <s class="opacity-75">R$39,90</s> por <span class="text-natal-gold">R$14,90</span> • Acesso imediato
   </div>
 
   <!-- HERO -->
@@ -52,7 +52,7 @@
       <div class="text-center md:text-left">
         <span class="inline-block bg-white/15 border border-white/25 rounded-full px-4 py-1 text-xs font-bold tracking-widest uppercase">✅ Já vem pronto • É só imprimir</span>
         <h1 class="font-display font-extrabold text-[2.15rem] sm:text-5xl md:text-6xl leading-[1.05] mt-4 md:mt-5">
-          Lembrancinhas de Natal com a <em class="text-natal-gold not-italic">fotinha</em> de cada criança
+          Imprima <em class="text-natal-gold not-italic">hoje</em> as lembrancinhas de Natal com a <em class="text-natal-gold not-italic">fotinha</em> de cada criança
         </h1>
         <div class="mt-5 md:mt-6">
           <p class="text-[11px] md:text-xs font-extrabold tracking-widest uppercase text-natal-gold">Os 10 moldes que vêm no material</p>
@@ -64,7 +64,7 @@
         <p class="mt-6 md:mt-5 text-base md:text-lg text-white/90 max-w-xl mx-auto md:mx-0">
           <strong>Já vem tudo pronto:</strong> personagem, enfeites e plaquinha “Feliz Natal!” em tamanho real. É só <strong>imprimir, recortar e montar</strong> com palitos de picolé — sem Canva, sem criar nada do zero. Perfeito para a turminha da escola, a catequese ou a família.
         </p>
-        <p class="mt-5 inline-flex items-center gap-2 bg-natal-red/90 text-white text-[13px] md:text-sm font-bold rounded-xl px-3 py-2 shadow-md">⏰ <span><span data-dias>O Natal está chegando</span>: receba agora e monte ainda hoje</span></p>
+        <p class="mt-5 inline-flex items-center gap-2 bg-natal-red/90 text-white text-[13px] md:text-sm font-bold rounded-xl px-3 py-2 shadow-md">⏰ <span>O Natal está chegando: receba agora no e-mail e monte ainda hoje</span></p>
         <div class="mt-4 md:mt-5 flex flex-col sm:flex-row gap-3 sm:gap-4 items-center md:justify-start justify-center">
           <a href="#oferta" class="btn-cta pulse-soft w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-[#22a05a] hover:bg-[#1e9150] text-white font-extrabold text-lg px-8 py-4 rounded-2xl">
             QUERO OS 10 MOLDES 🎄
@@ -230,7 +230,7 @@
   <!-- CTA FINAL -->
   <section class="bg-natal-green snow text-white text-center py-12 md:py-14 px-5">
     <h2 class="font-display font-extrabold text-[1.7rem] md:text-4xl reveal">O Natal está chegando! 🎄</h2>
-    <p class="mt-3 text-white/90 max-w-xl mx-auto reveal"><span data-dias>O Natal está chegando</span>. Os moldes já vêm prontos: compre agora, imprima e monte as lembrancinhas da turminha ainda hoje.</p>
+    <p class="mt-3 text-white/90 max-w-xl mx-auto reveal">O Natal está chegando. Os moldes já vêm prontos: compre agora, imprima e monte as lembrancinhas da turminha ainda hoje.</p>
     <p class="mt-6 text-sm text-white/85">De <s>R$39,90</s> por <strong class="text-natal-gold text-base">R$14,90</strong> • preço de lançamento</p>
     <a href="#" data-checkout class="btn-cta inline-block mt-3 bg-[#22a05a] hover:bg-[#1e9150] text-white font-extrabold text-lg px-8 py-4 rounded-2xl">
       QUERO POR R$14,90
@@ -320,16 +320,6 @@
     const sticky = document.getElementById('sticky');
     addEventListener('scroll', () => sticky.style.transform = scrollY > 600 ? 'translateY(0)' : '', { passive: true });
     document.getElementById('ano').textContent = new Date().getFullYear();
-
-    // Contagem real de dias até o Natal
-    (() => {
-      const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-      let natal = new Date(hoje.getFullYear(), 11, 25);
-      if (hoje > natal) natal = new Date(hoje.getFullYear() + 1, 11, 25);
-      const d = Math.round((natal - hoje) / 864e5);
-      const txt = d === 0 ? 'É Natal!' : d === 1 ? 'Falta 1 dia para o Natal' : `Faltam ${d} dias para o Natal`;
-      document.querySelectorAll('[data-dias]').forEach(el => el.textContent = txt);
-    })();
   </script>
 </body>
 </html>
