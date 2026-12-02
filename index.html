@@ -99,15 +99,12 @@
     <div class="text-center px-5">
       <span class="text-natal-green font-extrabold tracking-widest uppercase text-xs">Veja por dentro</span>
       <h2 class="font-display font-extrabold text-[1.7rem] leading-tight md:text-4xl text-natal-red mt-2">Cada molde vem com exemplo e peças para recortar</h2>
-      <p class="mt-2 text-stone-600 text-[15px] md:text-base">Arraste para o lado e veja algumas páginas do material</p>
+      <p class="mt-2 text-stone-600 text-[15px] md:text-base">Veja algumas páginas do material</p>
     </div>
-    <div class="relative mt-6 md:mt-8 max-w-[1400px] mx-auto">
-      <div id="carousel" class="flex overflow-x-auto snap-x snap-mandatory gap-3 md:gap-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"></div>
-      <button id="prev" aria-label="Anterior" class="absolute left-2 md:left-6 top-[45%] -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white shadow-xl ring-1 ring-stone-200 text-natal-red font-extrabold text-2xl flex items-center justify-center hover:scale-110 transition">‹</button>
-      <button id="next" aria-label="Próximo" class="absolute right-2 md:right-6 top-[45%] -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white shadow-xl ring-1 ring-stone-200 text-natal-red font-extrabold text-2xl flex items-center justify-center hover:scale-110 transition">›</button>
+    <div class="marquee mt-6 md:mt-8" aria-label="Páginas do material">
+      <div id="carousel" class="marquee-track" style="animation-duration:60s"></div>
     </div>
-    <div id="dots" class="flex justify-center gap-2 mt-5"></div>
-    <p class="text-center text-xs text-stone-500 mt-2 px-5">Mostrando 4 dos 10 moldes • o material completo tem 22 páginas</p>
+    <p class="text-center text-xs text-stone-500 mt-4 px-5">Mostrando 4 dos 10 moldes • o material completo tem 22 páginas</p>
   </section>
 
   <!-- PARA QUEM -->
@@ -291,32 +288,11 @@
       ['anjinho-instrucoes', 'Anjinho', 'Exemplo montado + passo a passo'],
       ['anjinho-recorte', 'Anjinho', 'Folha de peças para recortar']
     ];
-    const car = document.getElementById('carousel'), dots = document.getElementById('dots');
-    const N = slides.length, COPIES = 3;
-    const slideHTML = ([f, n, d]) => `
-      <figure class="snap-center shrink-0 w-[86%] sm:w-[58%] md:w-[42%] lg:w-[31%] select-none">
-        <img src="img/passo-${f}.webp" alt="${n} – ${d}" draggable="false" class="w-full rounded-2xl shadow-xl border border-stone-200 bg-white" />
-        <figcaption class="text-center mt-3 text-sm md:text-base leading-snug"><strong class="text-natal-red">${n}</strong> · <span class="text-stone-600">${d}</span></figcaption>
-      </figure>`;
-    car.innerHTML = Array.from({ length: COPIES }, () => slides.map(slideHTML).join('')).join('');
-    dots.innerHTML = slides.map((_, i) => `<button aria-label="Página ${i + 1}" class="w-2.5 h-2.5 rounded-full bg-stone-300 transition-all"></button>`).join('');
-    const items = [...car.children], dotEls = [...dots.children];
-    const offsetOf = i => items[i].offsetLeft - (car.clientWidth - items[i].clientWidth) / 2;
-    const current = () => { const c = car.scrollLeft + car.clientWidth / 2; let b = 0, bd = Infinity; items.forEach((el, i) => { const d = Math.abs(el.offsetLeft + el.clientWidth / 2 - c); if (d < bd) { bd = d; b = i; } }); return b; };
-    const jump = i => { car.style.scrollSnapType = 'none'; car.scrollLeft = offsetOf(i); requestAnimationFrame(() => car.style.scrollSnapType = ''); };
-    const goTo = i => car.scrollTo({ left: offsetOf(i), behavior: 'smooth' });
-    // mantém sempre na cópia do meio => rolagem infinita sem "voltar ao começo"
-    const recenter = () => { const k = current(); if (k < N || k >= 2 * N) jump(N + (k % N)); };
-    const paint = () => { const k = current() % N; dotEls.forEach((d, i) => { d.style.background = i === k ? '#b3202a' : ''; d.style.width = i === k ? '22px' : ''; }); };
-    let t; car.addEventListener('scroll', () => { requestAnimationFrame(paint); clearTimeout(t); t = setTimeout(recenter, 140); }, { passive: true });
-    dotEls.forEach((d, i) => d.onclick = () => { goTo(N + i); restart(); });
-    document.getElementById('prev').onclick = () => { goTo(current() - 1); restart(); };
-    document.getElementById('next').onclick = () => { goTo(current() + 1); restart(); };
-    let auto; const restart = () => { clearInterval(auto); auto = setInterval(() => goTo(current() + 1), 3800); };
-    ['pointerdown', 'touchstart'].forEach(ev => car.addEventListener(ev, restart, { passive: true }));
-    car.addEventListener('mouseenter', () => clearInterval(auto)); car.addEventListener('mouseleave', restart);
-    addEventListener('resize', () => jump(N + (current() % N)));
-    requestAnimationFrame(() => { jump(N); paint(); restart(); });
+    document.getElementById('carousel').innerHTML = slides.map(([f, n, d]) => `
+      <figure class="shrink-0 w-64 md:w-80">
+        <img src="img/passo-${f}.webp" alt="${n} – ${d}" draggable="false" class="w-full rounded-2xl shadow-lg border border-stone-200 bg-white" />
+        <figcaption class="text-center mt-2 text-[13px] md:text-sm leading-snug"><strong class="text-natal-red">${n}</strong> · <span class="text-stone-600">${d}</span></figcaption>
+      </figure>`).join('').repeat(2);
 
     // Miniaturas dos 10 moldes no topo
     document.getElementById('minis').innerHTML = modelos.map(([f, n]) => `
