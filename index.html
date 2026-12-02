@@ -2,12 +2,12 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Lembrancinhas de Natal | 10 porta-retratos para a sua turminha</title>
   <meta name="description" content="10 moldes coloridos de porta-retratos natalinos com palitos de picolé. Imprima, recorte e monte uma lembrancinha com a foto de cada criança. PDF A4 por R$14,90." />
   <meta property="og:title" content="Lembrancinhas de Natal – 10 porta-retratos para a sua turminha" />
   <meta property="og:description" content="Moldes coloridos em tamanho real. Imprima, recorte e monte. PDF por R$14,90." />
-  <meta property="og:image" content="https://lembrancinhas-natal-seven.vercel.app/img/capa.webp" />
+  <meta property="og:image" content="https://portaretratosdenatal.vercel.app/img/capa.webp" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,35 +27,38 @@
     details[open] .chev { transform: rotate(180deg); }
   </style>
 </head>
-<body class="bg-natal-cream text-stone-800">
+<body class="bg-natal-cream text-stone-800 overflow-x-clip pb-20 md:pb-0">
 
   <!-- Faixa -->
-  <div class="bg-natal-red text-white text-center text-sm font-bold py-2 px-3">
+  <div class="bg-natal-red text-white text-center text-xs sm:text-sm font-bold py-2 px-3">
     🎁 Oferta de Natal: 10 moldes por apenas <span class="text-natal-gold">R$14,90</span> • Acesso imediato
   </div>
 
   <!-- HERO -->
   <header class="relative overflow-hidden bg-natal-green snow text-white">
-    <div class="max-w-6xl mx-auto px-5 pt-10 pb-16 md:pt-16 md:pb-24 grid md:grid-cols-2 gap-10 items-center">
+    <div class="max-w-6xl mx-auto px-5 pt-7 pb-12 md:pt-16 md:pb-24 grid md:grid-cols-2 gap-10 items-center">
       <div class="text-center md:text-left">
         <span class="inline-block bg-white/15 border border-white/25 rounded-full px-4 py-1 text-xs font-bold tracking-widest uppercase">Especial de Natal • PDF A4</span>
-        <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl leading-[1.05] mt-5">
+        <h1 class="font-display font-extrabold text-[2.15rem] sm:text-5xl md:text-6xl leading-[1.05] mt-4 md:mt-5">
           Lembrancinhas de Natal com a <em class="text-natal-gold not-italic">fotinha</em> de cada criança
         </h1>
-        <p class="mt-5 text-lg text-white/90 max-w-xl mx-auto md:mx-0">
+        <div class="md:hidden relative flex justify-center mt-6">
+          <img src="img/capa.webp" alt="Capa do material Lembrancinhas de Natal" class="w-56 rounded-xl shadow-2xl rotate-[-2deg] border-4 border-white" />
+        </div>
+        <p class="mt-6 md:mt-5 text-base md:text-lg text-white/90 max-w-xl mx-auto md:mx-0">
           10 moldes coloridos de porta-retratos natalinos para montar com palitos de picolé. É só <strong>imprimir, recortar e montar</strong> — perfeito para a turminha da escola, a catequese ou a família.
         </p>
-        <div class="mt-8 flex flex-col sm:flex-row gap-4 items-center md:justify-start justify-center">
-          <a href="#oferta" class="btn-cta pulse-soft inline-flex items-center gap-2 bg-[#22a05a] hover:bg-[#1e9150] text-white font-extrabold text-lg px-8 py-4 rounded-2xl">
+        <div class="mt-6 md:mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4 items-center md:justify-start justify-center">
+          <a href="#oferta" class="btn-cta pulse-soft w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-[#22a05a] hover:bg-[#1e9150] text-white font-extrabold text-lg px-8 py-4 rounded-2xl">
             QUERO OS 10 MOLDES 🎄
           </a>
           <span class="text-sm text-white/80">Por apenas <strong class="text-white text-base">R$14,90</strong></span>
         </div>
-        <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 justify-center md:justify-start text-sm text-white/85">
+        <ul class="mt-5 md:mt-6 flex flex-wrap gap-x-4 gap-y-1 text-[13px] md:text-sm justify-center md:justify-start text-white/85">
           <li>✔ Tamanho real</li><li>✔ Imprime quantas vezes quiser</li><li>✔ Receba na hora</li>
         </ul>
       </div>
-      <div class="relative flex justify-center">
+      <div class="relative hidden md:flex justify-center">
         <div class="absolute -inset-6 bg-natal-gold/20 blur-3xl rounded-full"></div>
         <img src="img/capa.webp" alt="Capa do material Lembrancinhas de Natal" class="relative w-72 sm:w-80 md:w-[400px] rounded-2xl shadow-2xl rotate-[-2deg] border-4 border-white" />
       </div>
@@ -64,68 +67,68 @@
   </header>
 
   <!-- PARA QUEM -->
-  <section class="max-w-5xl mx-auto px-5 py-16 text-center">
-    <h2 class="font-display font-extrabold text-3xl md:text-4xl text-natal-red reveal">Uma lembrança que vai direto para a geladeira (e para o coração)</h2>
-    <p class="mt-4 text-lg text-stone-600 max-w-2xl mx-auto reveal">Em vez de mais um docinho que acaba em minutos, cada criança leva para casa um porta-retrato com a própria foto e um personagem de Natal abraçando a moldura.</p>
-    <div class="mt-10 grid sm:grid-cols-3 gap-5 text-left">
-      <div class="reveal bg-white rounded-2xl p-6 shadow-sm border border-stone-100">
-        <div class="text-3xl">👩‍🏫</div>
-        <h3 class="font-extrabold text-lg mt-2">Professoras</h3>
-        <p class="text-stone-600 mt-1">Lembrancinha da turma pronta para o encerramento do ano, com custo baixíssimo por aluno.</p>
+  <section class="max-w-5xl mx-auto px-5 py-12 md:py-16 text-center">
+    <h2 class="font-display font-extrabold text-[1.7rem] leading-tight md:text-4xl text-natal-red reveal">Uma lembrança que vai direto para a geladeira (e para o coração)</h2>
+    <p class="mt-4 text-base md:text-lg text-stone-600 max-w-2xl mx-auto reveal">Em vez de mais um docinho que acaba em minutos, cada criança leva para casa um porta-retrato com a própria foto e um personagem de Natal abraçando a moldura.</p>
+    <div class="mt-8 md:mt-10 grid sm:grid-cols-3 gap-3 md:gap-5 text-left">
+      <div class="reveal bg-white rounded-2xl p-4 md:p-6 shadow-sm border border-stone-100 flex sm:block gap-4 items-start">
+        <div class="text-3xl shrink-0">👩‍🏫</div>
+        <div><h3 class="font-extrabold text-lg sm:mt-2">Professoras</h3>
+        <p class="text-stone-600 mt-1">Lembrancinha da turma pronta para o encerramento do ano, com custo baixíssimo por aluno.</p></div>
       </div>
-      <div class="reveal bg-white rounded-2xl p-6 shadow-sm border border-stone-100">
-        <div class="text-3xl">👨‍👩‍👧</div>
-        <h3 class="font-extrabold text-lg mt-2">Mães e famílias</h3>
-        <p class="text-stone-600 mt-1">Atividade para fazer junto com as crianças nas férias e presentear avós, tios e padrinhos.</p>
+      <div class="reveal bg-white rounded-2xl p-4 md:p-6 shadow-sm border border-stone-100 flex sm:block gap-4 items-start">
+        <div class="text-3xl shrink-0">👨‍👩‍👧</div>
+        <div><h3 class="font-extrabold text-lg sm:mt-2">Mães e famílias</h3>
+        <p class="text-stone-600 mt-1">Atividade para fazer junto com as crianças nas férias e presentear avós, tios e padrinhos.</p></div>
       </div>
-      <div class="reveal bg-white rounded-2xl p-6 shadow-sm border border-stone-100">
-        <div class="text-3xl">⛪</div>
-        <h3 class="font-extrabold text-lg mt-2">Catequese e ministério infantil</h3>
-        <p class="text-stone-600 mt-1">Inclui o modelo do Anjinho e do Menino Jesus, ideais para celebrar o verdadeiro sentido do Natal.</p>
+      <div class="reveal bg-white rounded-2xl p-4 md:p-6 shadow-sm border border-stone-100 flex sm:block gap-4 items-start">
+        <div class="text-3xl shrink-0">⛪</div>
+        <div><h3 class="font-extrabold text-lg sm:mt-2">Catequese e ministério infantil</h3>
+        <p class="text-stone-600 mt-1 text-[15px] md:text-base">Inclui o modelo do Anjinho e do Menino Jesus, ideais para celebrar o verdadeiro sentido do Natal.</p></div>
       </div>
     </div>
   </section>
 
   <!-- MODELOS -->
-  <section id="modelos" class="bg-white py-16">
+  <section id="modelos" class="bg-white py-12 md:py-16">
     <div class="max-w-6xl mx-auto px-5">
       <div class="text-center">
         <span class="text-natal-green font-extrabold tracking-widest uppercase text-xs">O que vem no material</span>
         <h2 class="font-display font-extrabold text-3xl md:text-4xl text-natal-red mt-2 reveal">10 personagens para escolher</h2>
         <p class="mt-3 text-stone-600 reveal">Cada modelo vem com exemplo montado + folha de peças para recortar.</p>
       </div>
-      <div id="grid" class="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6"></div>
+      <div id="grid" class="mt-8 md:mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-6"></div>
     </div>
   </section>
 
   <!-- COMO FUNCIONA -->
-  <section class="max-w-6xl mx-auto px-5 py-16">
+  <section class="max-w-6xl mx-auto px-5 py-12 md:py-16">
     <h2 class="font-display font-extrabold text-3xl md:text-4xl text-natal-red text-center reveal">Simples assim</h2>
-    <div class="mt-10 grid md:grid-cols-3 gap-6">
-      <div class="reveal text-center">
-        <div class="mx-auto w-16 h-16 rounded-full bg-natal-red text-white font-display font-extrabold text-2xl flex items-center justify-center">1</div>
-        <h3 class="font-extrabold text-xl mt-4">Imprima</h3>
-        <p class="text-stone-600 mt-1">Em papel A4 firme, em tamanho real (100%). Uma folha por criança.</p>
+    <div class="mt-8 md:mt-10 grid md:grid-cols-3 gap-4 md:gap-6">
+      <div class="reveal flex md:block gap-4 items-center text-left md:text-center">
+        <div class="shrink-0 md:mx-auto w-12 h-12 md:w-16 md:h-16 rounded-full bg-natal-red text-white font-display font-extrabold text-xl md:text-2xl flex items-center justify-center">1</div>
+        <div><h3 class="font-extrabold text-lg md:text-xl md:mt-4">Imprima</h3>
+        <p class="text-stone-600 mt-0.5 md:mt-1 text-[15px] md:text-base">Em papel A4 firme, em tamanho real (100%). Uma folha por criança.</p></div>
       </div>
-      <div class="reveal text-center">
-        <div class="mx-auto w-16 h-16 rounded-full bg-natal-gold text-stone-900 font-display font-extrabold text-2xl flex items-center justify-center">2</div>
-        <h3 class="font-extrabold text-xl mt-4">Recorte</h3>
-        <p class="text-stone-600 mt-1">Personagem, enfeites (estrelas, presentes, sinos, flocos) e a plaquinha “Feliz Natal!”.</p>
+      <div class="reveal flex md:block gap-4 items-center text-left md:text-center">
+        <div class="shrink-0 md:mx-auto w-12 h-12 md:w-16 md:h-16 rounded-full bg-natal-gold text-stone-900 font-display font-extrabold text-xl md:text-2xl flex items-center justify-center">2</div>
+        <div><h3 class="font-extrabold text-lg md:text-xl md:mt-4">Recorte</h3>
+        <p class="text-stone-600 mt-0.5 md:mt-1 text-[15px] md:text-base">Personagem, enfeites (estrelas, presentes, sinos, flocos) e a plaquinha “Feliz Natal!”.</p></div>
       </div>
-      <div class="reveal text-center">
-        <div class="mx-auto w-16 h-16 rounded-full bg-natal-green text-white font-display font-extrabold text-2xl flex items-center justify-center">3</div>
-        <h3 class="font-extrabold text-xl mt-4">Monte</h3>
-        <p class="text-stone-600 mt-1">4 palitos de picolé, a foto 7×9 cm e cola. Pronto: uma lembrancinha linda!</p>
+      <div class="reveal flex md:block gap-4 items-center text-left md:text-center">
+        <div class="shrink-0 md:mx-auto w-12 h-12 md:w-16 md:h-16 rounded-full bg-natal-green text-white font-display font-extrabold text-xl md:text-2xl flex items-center justify-center">3</div>
+        <div><h3 class="font-extrabold text-lg md:text-xl md:mt-4">Monte</h3>
+        <p class="text-stone-600 mt-0.5 md:mt-1 text-[15px] md:text-base">4 palitos de picolé, a foto 7×9 cm e cola. Pronto: uma lembrancinha linda!</p></div>
       </div>
     </div>
 
-    <div class="mt-14 grid md:grid-cols-2 gap-8 items-center">
-      <div class="reveal">
+    <div class="mt-10 md:mt-14 grid md:grid-cols-2 gap-8 items-center">
+      <div class="reveal min-w-0">
         <p class="text-center text-xs font-extrabold tracking-widest uppercase text-natal-green mb-3">Veja por dentro • alguns modelos</p>
         <div class="relative">
           <div id="carousel" class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"></div>
-          <button id="prev" aria-label="Anterior" class="absolute left-1 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/95 shadow-lg text-natal-red font-extrabold text-xl flex items-center justify-center hover:scale-110 transition">‹</button>
-          <button id="next" aria-label="Próximo" class="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/95 shadow-lg text-natal-red font-extrabold text-xl flex items-center justify-center hover:scale-110 transition">›</button>
+          <button id="prev" aria-label="Anterior" class="absolute left-0 md:left-1 top-[45%] -translate-y-1/2 w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/95 shadow-lg text-natal-red font-extrabold text-xl flex items-center justify-center hover:scale-110 transition">‹</button>
+          <button id="next" aria-label="Próximo" class="absolute right-0 md:right-1 top-[45%] -translate-y-1/2 w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/95 shadow-lg text-natal-red font-extrabold text-xl flex items-center justify-center hover:scale-110 transition">›</button>
         </div>
         <div id="dots" class="flex justify-center gap-2 mt-4"></div>
         <p class="text-center text-xs text-stone-500 mt-2">+ 6 outros modelos no material completo</p>
@@ -144,14 +147,14 @@
   </section>
 
   <!-- OFERTA -->
-  <section id="oferta" class="bg-natal-red snow py-16 px-5">
+  <section id="oferta" class="bg-natal-red snow py-12 md:py-16 px-4 md:px-5">
     <div class="max-w-md mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden reveal">
       <div class="stripe h-3"></div>
-      <div class="p-8 text-center">
+      <div class="p-6 md:p-8 text-center">
         <img src="img/capa.webp" alt="" class="w-36 mx-auto rounded-lg shadow-md -mt-2" loading="lazy" />
         <h2 class="font-display font-extrabold text-2xl text-natal-red mt-5">Lembrancinhas de Natal</h2>
         <p class="text-stone-600 text-sm">10 moldes de porta-retratos • PDF A4 • 22 páginas</p>
-        <ul class="text-left mt-6 space-y-2 text-stone-700">
+        <ul class="text-left mt-6 space-y-2 text-stone-700 text-[15px] md:text-base">
           <li>🎅 10 personagens natalinos</li>
           <li>✂️ Folhas de recorte em tamanho real</li>
           <li>📋 Instruções de montagem em cada modelo</li>
@@ -163,7 +166,7 @@
           <p class="font-display font-extrabold text-6xl text-natal-green leading-none mt-1"><span class="text-2xl align-top">R$</span>14<span class="text-3xl">,90</span></p>
           <p class="text-stone-500 text-xs mt-2">Pagamento único • Pix ou cartão</p>
         </div>
-        <a href="#" data-checkout class="btn-cta mt-7 block bg-[#22a05a] hover:bg-[#1e9150] text-white font-extrabold text-lg px-6 py-4 rounded-2xl">
+        <a href="#" data-checkout class="btn-cta mt-7 block bg-[#22a05a] hover:bg-[#1e9150] text-white font-extrabold text-base md:text-lg px-4 md:px-6 py-4 rounded-2xl">
           QUERO MINHAS LEMBRANCINHAS 🎁
         </a>
         <p class="mt-4 text-xs text-stone-500">🔒 Compra segura pela Kiwify</p>
@@ -176,35 +179,35 @@
   </section>
 
   <!-- FAQ -->
-  <section class="max-w-3xl mx-auto px-5 py-16">
+  <section class="max-w-3xl mx-auto px-5 py-12 md:py-16">
     <h2 class="font-display font-extrabold text-3xl text-natal-red text-center reveal">Perguntas frequentes</h2>
     <div class="mt-8 space-y-3">
       <details class="reveal bg-white rounded-2xl p-5 shadow-sm border border-stone-100">
-        <summary class="flex justify-between items-center font-extrabold cursor-pointer">Como recebo o material? <span class="chev transition">⌄</span></summary>
+        <summary class="flex justify-between items-center gap-3 font-extrabold cursor-pointer">Como recebo o material? <span class="chev transition">⌄</span></summary>
         <p class="mt-3 text-stone-600">Logo após a confirmação do pagamento, você recebe no e-mail o acesso para baixar o PDF. No Pix, a liberação é praticamente imediata.</p>
       </details>
       <details class="reveal bg-white rounded-2xl p-5 shadow-sm border border-stone-100">
-        <summary class="flex justify-between items-center font-extrabold cursor-pointer">É um produto físico? <span class="chev transition">⌄</span></summary>
+        <summary class="flex justify-between items-center gap-3 font-extrabold cursor-pointer">É um produto físico? <span class="chev transition">⌄</span></summary>
         <p class="mt-3 text-stone-600">Não. É um arquivo digital em PDF (A4) para você imprimir em casa, na escola ou na gráfica. Nada é enviado pelos Correios.</p>
       </details>
       <details class="reveal bg-white rounded-2xl p-5 shadow-sm border border-stone-100">
-        <summary class="flex justify-between items-center font-extrabold cursor-pointer">Posso imprimir para a turma inteira? <span class="chev transition">⌄</span></summary>
+        <summary class="flex justify-between items-center gap-3 font-extrabold cursor-pointer">Posso imprimir para a turma inteira? <span class="chev transition">⌄</span></summary>
         <p class="mt-3 text-stone-600">Pode sim! Imprima quantas cópias precisar para uso próprio, na sua sala de aula ou com sua família. Só não é permitido revender ou compartilhar o arquivo.</p>
       </details>
       <details class="reveal bg-white rounded-2xl p-5 shadow-sm border border-stone-100">
-        <summary class="flex justify-between items-center font-extrabold cursor-pointer">Que materiais vou precisar? <span class="chev transition">⌄</span></summary>
+        <summary class="flex justify-between items-center gap-3 font-extrabold cursor-pointer">Que materiais vou precisar? <span class="chev transition">⌄</span></summary>
         <p class="mt-3 text-stone-600">Papel A4 firme (de preferência 180 g/m²), 4 palitos de picolé por lembrancinha, cola, tesoura e a foto da criança no tamanho 7×9 cm. Uma fita para pendurar é opcional.</p>
       </details>
       <details class="reveal bg-white rounded-2xl p-5 shadow-sm border border-stone-100">
-        <summary class="flex justify-between items-center font-extrabold cursor-pointer">Preciso de impressora colorida? <span class="chev transition">⌄</span></summary>
+        <summary class="flex justify-between items-center gap-3 font-extrabold cursor-pointer">Preciso de impressora colorida? <span class="chev transition">⌄</span></summary>
         <p class="mt-3 text-stone-600">Os moldes são coloridos, então o ideal é imprimir em cores. Se não tiver impressora, qualquer papelaria ou gráfica rápida imprime o PDF para você.</p>
       </details>
     </div>
   </section>
 
   <!-- CTA FINAL -->
-  <section class="bg-natal-green snow text-white text-center py-14 px-5">
-    <h2 class="font-display font-extrabold text-3xl md:text-4xl reveal">O Natal está chegando! 🎄</h2>
+  <section class="bg-natal-green snow text-white text-center py-12 md:py-14 px-5">
+    <h2 class="font-display font-extrabold text-[1.7rem] md:text-4xl reveal">O Natal está chegando! 🎄</h2>
     <p class="mt-3 text-white/90 max-w-xl mx-auto reveal">Garanta agora os 10 moldes e deixe as lembrancinhas da sua turminha prontas com antecedência.</p>
     <a href="#" data-checkout class="btn-cta inline-block mt-7 bg-[#22a05a] hover:bg-[#1e9150] text-white font-extrabold text-lg px-8 py-4 rounded-2xl">
       QUERO POR R$14,90
@@ -216,7 +219,7 @@
   </footer>
 
   <!-- Barra fixa mobile -->
-  <div id="sticky" class="fixed bottom-0 inset-x-0 z-50 md:hidden translate-y-full transition-transform duration-300 bg-white/95 backdrop-blur border-t border-stone-200 px-4 py-3 flex items-center justify-between gap-3">
+  <div id="sticky" class="fixed bottom-0 inset-x-0 z-50 md:hidden translate-y-full transition-transform duration-300 bg-white/95 backdrop-blur border-t border-stone-200 px-4 pt-3 pb-[max(.75rem,env(safe-area-inset-bottom))] flex items-center justify-between gap-3 shadow-[0_-6px_20px_rgba(0,0,0,.08)]">
     <div class="leading-tight"><p class="text-xs text-stone-500">10 moldes de Natal</p><p class="font-extrabold text-natal-green text-lg">R$14,90</p></div>
     <a href="#" data-checkout class="bg-[#22a05a] text-white font-extrabold px-5 py-3 rounded-xl text-sm">COMPRAR AGORA</a>
   </div>
@@ -237,8 +240,8 @@
     ];
     document.getElementById('grid').innerHTML = modelos.map(([f, n], i) => `
       <figure class="reveal group bg-natal-cream rounded-2xl p-3 pt-4 border border-stone-100 hover:shadow-xl hover:-translate-y-1 transition">
-        <img src="img/${f}.webp" alt="Porta-retrato ${n}" loading="lazy" class="h-48 md:h-56 w-full object-contain group-hover:scale-105 transition" />
-        <figcaption class="text-center mt-3"><span class="text-[11px] font-extrabold text-natal-green">MOLDE ${String(i + 1).padStart(2, '0')}</span><br><span class="font-extrabold text-natal-red">${n}</span></figcaption>
+        <img src="img/${f}.webp" alt="Porta-retrato ${n}" loading="lazy" class="h-44 md:h-56 w-full object-contain mix-blend-multiply group-hover:scale-105 transition" />
+        <figcaption class="text-center mt-2 md:mt-3 text-sm md:text-base leading-tight"><span class="text-[11px] font-extrabold text-natal-green">MOLDE ${String(i + 1).padStart(2, '0')}</span><br><span class="font-extrabold text-natal-red">${n}</span></figcaption>
       </figure>`).join('');
 
     // Carrossel "como montar" (só alguns moldes)
@@ -254,11 +257,11 @@
     ];
     const car = document.getElementById('carousel'), dots = document.getElementById('dots');
     car.innerHTML = slides.map(([f, n, d]) => `
-      <figure class="snap-center shrink-0 w-[78%] sm:w-[62%]">
+      <figure class="snap-center shrink-0 w-[84%] sm:w-[62%]">
         <img src="img/passo-${f}.webp" alt="${n} – ${d}" loading="lazy" class="w-full rounded-xl shadow-lg border border-stone-200 bg-white" />
-        <figcaption class="text-center mt-2 text-sm"><strong class="text-natal-red">${n}</strong> · <span class="text-stone-600">${d}</span></figcaption>
+        <figcaption class="text-center mt-2 text-[13px] md:text-sm leading-snug"><strong class="text-natal-red">${n}</strong> · <span class="text-stone-600">${d}</span></figcaption>
       </figure>`).join('');
-    car.style.paddingInline = '11%';
+    car.style.paddingInline = innerWidth < 640 ? '8%' : '19%';
     dots.innerHTML = slides.map((_, i) => `<button aria-label="Slide ${i + 1}" class="w-2.5 h-2.5 rounded-full bg-stone-300 transition-all"></button>`).join('');
     const items = [...car.children], dotEls = [...dots.children];
     const goTo = i => { i = (i + items.length) % items.length; car.scrollTo({ left: items[i].offsetLeft - (car.clientWidth - items[i].clientWidth) / 2 }); };
